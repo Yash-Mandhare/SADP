@@ -1,0 +1,38 @@
+https://www.tinkercad.com/things/ciCNJwmDlFE-copy-of-arduino-vibration-sensor?sharecode=aRvHKlfdFDqA_xWf10KZ9WxMwJEOotOVh5eG9QAHv9Q
+
+1. Components Needed (in Tinkercad)
+ Arduino Uno R3
+ Tilt switch sensor (SW-200D) (or pushbutton → simulating vibration sensor)
+ 10kΩ resistor (for pull-down if using button; tilt switch has internal)
+ 1 LED + 220Ω resistor (indicator for vibration)
+ Jumper wires
+ Breadboard (optional for neat wiring)
+2. Circuit Design (Connections)
+If using tilt switch in Tinkercad (SW-200D):
+ One leg of tilt switch → 5V
+ Other leg → Arduino digital pin 2
+ Also connect that leg → 10kΩ resistor → GND (pull-down resistor so it reads LOW when no vibration)
+LED connections:
+ LED Anode (long leg) → Arduino D13 (through 220Ω resistor)
+ LED Cathode (short leg) → GND
+
+const int vibrationPin = 2; // Tilt switch / vibration sensor input
+const int ledPin = 13; // LED output
+int vibrationState = 0;
+void setup () {
+pinMode(vibrationPin, INPUT);
+pinMode(ledPin, OUTPUT);
+Serial.begin(9600);
+}
+void loop () {
+// Read sensor
+vibrationState = digitalRead(vibrationPin);
+if (vibrationState == HIGH) {
+digitalWrite(ledPin, HIGH); // LED ON
+Serial.println("Vibration Detected!");
+} else {
+digitalWrite(ledPin, LOW); // LED OFF
+Serial.println("No Vibration");
+}
+delay(200); // small delay to stabilize readings
+}
